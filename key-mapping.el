@@ -13,6 +13,19 @@
   :config
   ;; 设置 Leader 键为空格
   (general-create-definer my-leader-def :prefix "SPC")
+  (when (featurep 'hymt-translation)
+    (my-leader-def
+      :states '(normal visual)
+      "hl" (lambda () (interactive) (my/hymt-run 'preview nil))
+      "hL" (lambda () (interactive) (my/hymt-run 'preview t))
+      "hy" (lambda () (interactive) (my/hymt-run 'copy nil))
+      "hY" (lambda () (interactive) (my/hymt-run 'copy t))
+      "hr" (lambda () (interactive) (my/hymt-run 'replace nil))
+      "hR" (lambda () (interactive) (my/hymt-run 'replace t)))
+    (my-leader-def
+      :states 'normal
+      "hw" (lambda () (interactive) (my/hymt-run 'preview nil t))
+      "hW" (lambda () (interactive) (my/hymt-run 'preview t t))))
   ;; leader 按键绑定
   ;; 文件浏览器
   ;; 绑定 SPC f 到 treemacs-select-window
